@@ -25,6 +25,7 @@
     "and:run": "npx expo run:android",
     "ios:start": "expo start --ios",
     "tsc:no:emit": "npx tsc --noEmit",
+    "audio:optimize": "node scripts/optimize.audio.mjs",
     "lint:fix": "eslint . --fix",
     "lint": "eslint ."
   },
