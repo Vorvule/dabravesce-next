@@ -21,7 +21,7 @@
         "backgroundColor": "#fcfaeb"
       },
       "package": "by.dabravesce",
-      "versionCode": 82
+      "versionCode": 81
     },
     "web": {
       "bundler": "metro",
