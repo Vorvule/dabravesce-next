@@ -11,10 +11,14 @@ const darkColor = '#111111';
 
 const Colors = {
   light: {
-    text: darkColor,
+    text: 'darkslategray',
     background: lightColor,
-    primary: '#2b506e', // steelblue
-    link: '#396a93', // steelblue
+    title: 'darkred',
+    subtitle: 'sienna',
+    primary: 'saddlebrown',
+    link: 'maroon',
+    heading: '#B83C08',
+    today: 'firebrick',
     grey: '#666666',
     card: lightColor,
     border: 'grey',
@@ -23,8 +27,12 @@ const Colors = {
   dark: {
     text: lightColor,
     background: darkColor,
+    title: 'bisque',
+    subtitle: 'beige',
     primary: 'bisque',
     link: 'beige', // oldlace
+    heading: 'orange',
+    today: 'bisque',
     grey: '#BBBBBB',
     card: darkColor,
     border: 'grey',

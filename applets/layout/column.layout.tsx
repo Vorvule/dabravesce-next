@@ -1,5 +1,5 @@
 import { PropsWithChildren, useContext, useEffect, useRef } from 'react';
-import { Platform, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
+import { Platform, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions } from 'react-native';
 
 import { WIDTH_LIMIT } from '@/constants/breakpoints';
 import { useColorScheme } from '@/hooks/use.color.scheme';
@@ -31,7 +31,7 @@ export default function ColumnLayout({ children, title, subtitle, scrollable = t
     listContent: { flex: 1, padding: 18, overflow: 'hidden' },
   });
 
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const { keychain } = useContext(GlobalContext);
   const colorScheme = useColorScheme();
 

@@ -1,7 +1,7 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { SymbolWeight } from 'expo-symbols';
 import React from 'react';
-import { OpaqueColorValue, StyleProp, TextStyle } from 'react-native';
+import { ColorValue, StyleProp, TextStyle } from 'react-native';
 
 // Add your SFSymbol to MaterialIcons mappings here.
 // See MaterialIcons here: https://icons.expo.fyi
@@ -31,13 +31,15 @@ export function IconSymbol({
 }: {
   name: IconSymbolName;
   size?: number;
-  color: string | OpaqueColorValue;
+  color: ColorValue;
   style?: StyleProp<TextStyle>;
   weight?: SymbolWeight;
 }) {
+  const iconColor = color == null ? undefined : typeof color === 'number' ? String(color) : color;
+
   return (
     <MaterialIcons
-      color={color}
+      color={iconColor}
       size={size}
       name={MAPPING[name]}
       style={style}
