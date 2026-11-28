@@ -15,6 +15,7 @@ const Colors = {
     background: lightColor,
     primary: '#2b506e', // steelblue
     link: '#396a93', // steelblue
+    heading: 'darkviolet',
     grey: '#666666',
     card: lightColor,
     border: 'grey',
@@ -25,6 +26,7 @@ const Colors = {
     background: darkColor,
     primary: 'bisque',
     link: 'beige', // oldlace
+    heading: 'orange',
     grey: '#BBBBBB',
     card: darkColor,
     border: 'grey',

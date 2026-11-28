@@ -3,17 +3,18 @@ import { useThemeColor } from '@/hooks/use.theme.color';
 import { WIDTH_LIMIT } from '@/constants/breakpoints';
 
 export type ThemedTextProps = TextProps & {
-  type?: 'title' | 'subtitle' | 'header' | 'item' | 'link' | 'default' | 'today';
+  type?: 'title' | 'subtitle' | 'header' | 'item' | 'link' | 'heading' | 'default' | 'today';
 };
 
 type TextType = NonNullable<ThemedTextProps['type']>;
 
-const ACCENTS: Record<TextType, 'text' | 'link' | 'primary'> = {
+const ACCENTS: Record<TextType, 'text' | 'link' | 'primary' | 'heading'> = {
   title: 'primary',
   subtitle: 'link',
   header: 'text',
   item: 'text',
   link: 'link',
+  heading: 'heading',
   default: 'text',
   today: 'primary',
 };
@@ -24,6 +25,7 @@ const createStyles = (fontSize: number) =>
     subtitle: { fontFamily: 'Monomakh', textAlign: 'center', fontSize: fontSize + 14 },
     header: { fontFamily: 'Monomakh', fontSize: fontSize + 6, paddingVertical: 4 },
     link: { fontFamily: 'Monomakh', fontSize: fontSize + 3, lineHeight: 24 },
+    heading: { fontFamily: 'Monomakh', fontSize: fontSize + 3, lineHeight: 24 },
     item: { fontFamily: 'Monomakh', fontSize: fontSize + 3, lineHeight: 24 },
     default: { fontFamily: 'Vollkorn', fontSize, lineHeight: 26 },
     today: { fontFamily: 'Vollkorn', fontSize, lineHeight: 26 },
