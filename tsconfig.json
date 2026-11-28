@@ -10,5 +10,12 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["**/*.{ts,tsx,json}", ".expo/types/**/*.ts", "expo-env.d.ts", "image-declarations.d.ts"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.json",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "image-declarations.d.ts"
+  ]
 }
