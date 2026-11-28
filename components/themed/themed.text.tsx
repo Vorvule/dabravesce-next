@@ -8,15 +8,15 @@ export type ThemedTextProps = TextProps & {
 
 type TextType = NonNullable<ThemedTextProps['type']>;
 
-const ACCENTS: Record<TextType, 'text' | 'link' | 'primary' | 'heading'> = {
-  title: 'primary',
-  subtitle: 'link',
+const ACCENTS: Record<TextType, 'text' | 'link' | 'heading' | 'title' | 'subtitle' | 'today'> = {
+  title: 'title',
+  subtitle: 'subtitle',
   header: 'text',
   item: 'text',
   link: 'link',
   heading: 'heading',
   default: 'text',
-  today: 'primary',
+  today: 'today',
 };
 
 const createStyles = (fontSize: number) =>

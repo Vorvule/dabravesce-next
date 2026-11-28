@@ -23,7 +23,7 @@ export default function MenuFooterLinks() {
       <Link href="/donation" asChild>
         <Pressable style={styles.button}>
           <FontAwesome5 name="heartbeat" size={28} color={iconColor} />
-          <ThemedText type="link" style={{ color: linkColor }}>Ахвяраванне</ThemedText>
+          <ThemedText type="link" style={{ color: linkColor }}>Ахвяраванні</ThemedText>
         </Pressable>
       </Link>
 

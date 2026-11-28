@@ -29,6 +29,7 @@ function formatTime(seconds: number): string {
 export default function ChapterAudioProgress({ currentTime, duration, onSeek }: Props) {
   const trackColor = useThemeColor({}, 'border');
   const fillColor = useThemeColor({}, 'link');
+  const thumbColor = useThemeColor({}, 'heading');
 
   const [width, setWidth] = useState(0);
   const [preview, setPreview] = useState<number | null>(null);
@@ -125,7 +126,7 @@ export default function ChapterAudioProgress({ currentTime, duration, onSeek }: 
         />
         <View
           pointerEvents="none"
-          style={[styles.thumb, { backgroundColor: fillColor, left: `${progress * 100}%` }]}
+          style={[styles.thumb, { backgroundColor: thumbColor, left: `${progress * 100}%` }]}
         />
       </View>
 
