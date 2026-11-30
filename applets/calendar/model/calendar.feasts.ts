@@ -47,6 +47,22 @@ class CalendarFeasts {
     return events;
   }
 
+  getSundayAfterFeasts(year: number): Calendar {
+    const events: Calendar = {};
+
+    FEAST_SOURCES.SUNDAY_AFTER_FEASTS.forEach(({ date, event }: ImmovableEvent) => {
+      const feastDate = new Date(Date.UTC(year, date.month - 1, date.day));
+      const daysToSunday = (7 - feastDate.getUTCDay()) % 7;
+
+      feastDate.setUTCDate(feastDate.getUTCDate() + daysToSunday);
+      const isoDate = calendarDates.getISODate(feastDate);
+
+      events[isoDate] = { ...events[isoDate], ...event };
+    });
+
+    return events;
+  }
+
   getYule(year: number): Calendar {
     const events: Calendar = {};
     const christmasDate: Date = new Date(Date.UTC(year, 0, 7));
@@ -67,13 +83,21 @@ class CalendarFeasts {
   }
 
   getFeastsCalendar(year: number): Calendar {
-    return {
+    const events: Calendar = {
       ...this.getYule(year),
       ...this.getGreatFeasts(year),
       ...this.getGreatImmovableFeasts(year),
       ...this.getGreatMovableFeasts(year),
       ...calendarEaster.getEasterFeasts(year),
     };
+
+    const sundayAfterFeasts = this.getSundayAfterFeasts(year);
+
+    for (const [isoDate, event] of Object.entries(sundayAfterFeasts)) {
+      events[isoDate] = { ...events[isoDate], ...event };
+    }
+
+    return events;
   }
 }
 

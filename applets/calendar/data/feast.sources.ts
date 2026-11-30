@@ -1,21 +1,21 @@
 import { ImmovableEvent, MovableEvent } from '@/applets/calendar/types/calendar.types';
 
 class FeastSources {
+  #palmSunday = 'Уваход Гасподні ў Іерусалім,\nВербная нядзеля';
+
   GREAT_12_MOVABLE_FEASTS: MovableEvent[] = [
-    {
-      offset: -7,
-      event: {
-        feastName: 'Уваход Гасподні ў Іерусалім,\nВербная нядзеля',
-        fastKind: 'Lent',
-        fastLevel: 'Fish',
-      },
-    },
+    { offset: -7, event: { feastName: this.#palmSunday, fastKind: 'Lent', fastLevel: 'Fish' } },
+    /** Саракавы дзень па Вялікадні */
     { offset: 39, event: { feastName: 'Узнясенне Гасподняе' } },
+    /** Сёмая нядзеля па Вялікадні */
     { offset: 49, event: { feastName: 'Дзень Святой Троіцы,\nПяцідзесятніца' } },
+    /** Трэцяя нядзеля па Пяцідзесятніцы */
+    { offset: 70, event: { feastName: 'Сабор Беларускіх святых' } },
   ];
 
   #christTitle = 'Госпада Бога і Спасіцеля нашага Іісуса Хрыста';
   #virginTitle = 'Прасвятой Уладычыцы нашай Багародзіцы і Вечнадзевы Марыі';
+  #exaltation = 'Уздзвіжанне пачэснага і жыватворнага Крыжа Гасподняга';
 
   GREAT_12_IMMOVABLE_FEASTS: ImmovableEvent[] = [
     {
@@ -24,13 +24,11 @@ class FeastSources {
     },
     {
       date: { month: 1, day: 19 },
-      event: {
-        feastName: 'Святое Богаяўленне,\n' + `Хрышчэнне ${this.#christTitle}`,
-      },
+      event: { feastName: 'Святое Богаяўленне,\n' + `Хрышчэнне ${this.#christTitle}` },
     },
     {
       date: { month: 2, day: 15 },
-      event: { feastName: 'Стрэчанне Госпада Бога і Спасіцеля нашага Іісуса Хрыста' },
+      event: { feastName: `Стрэчанне ${this.#christTitle}` },
     },
     {
       date: { month: 4, day: 7 },
@@ -38,10 +36,7 @@ class FeastSources {
     },
     {
       date: { month: 8, day: 19 },
-      event: {
-        feastName: 'Праабражэнне Госпада Бога і Спасіцеля нашага Іісуса Хрыста',
-        fastLevel: 'Fish',
-      },
+      event: { feastName: `Праабражэнне ${this.#christTitle}`, fastLevel: 'Fish' },
     },
     {
       date: { month: 8, day: 28 },
@@ -53,32 +48,21 @@ class FeastSources {
     },
     {
       date: { month: 9, day: 27 },
-      event: {
-        feastName: 'Уздзвіжанне пачэснага і жыватворнага Крыжа Гасподняга',
-        fastKind: 'Festal',
-        fastLevel: 'Ordinary',
-      },
+      event: { feastName: this.#exaltation, fastKind: 'Festal', fastLevel: 'Ordinary' },
     },
     {
       date: { month: 12, day: 4 },
-      event: {
-        feastName: `Увядзенне ў храм ${this.#virginTitle}`,
-        fastKind: 'Christmas',
-        fastLevel: 'Fish',
-      },
+      event: { feastName: `Увядзенне ў храм ${this.#virginTitle}`, fastKind: 'Christmas', fastLevel: 'Fish' },
     },
   ];
 
   #baptistTitle = 'Прарока, Прадцечы і Хрысціцеля Гасподняга Іаана';
+  #circumcision = 'Абрэзанне Гасподняе.\nСвяціцеля Васілія Вялікага, архіепіскапа Кесарыі Кападакійскай';
 
   GREAT_FEASTS: ImmovableEvent[] = [
     {
       date: { month: 1, day: 14 },
-      event: {
-        feastName:
-          'Абрэзанне Гасподняе.\nСвяціцеля Васілія Вялікага, архіепіскапа Кесарыі Кападакійскай',
-        fastKind: 'None',
-      },
+      event: { feastName: this.#circumcision, fastKind: 'None' },
     },
     {
       date: { month: 7, day: 7 },
@@ -99,6 +83,14 @@ class FeastSources {
     {
       date: { month: 12, day: 19 },
       event: { feastName: 'Свяціцеля Мікалая, архіепіскапа Мір Лікійскіх, цудатворца' },
+    },
+  ];
+
+  /** Дата — 28 кастрычніка; свята адзначаецца ў гэтую нядзелю або ў бліжэйшую пасля */
+  SUNDAY_AFTER_FEASTS: ImmovableEvent[] = [
+    {
+      date: { month: 10, day: 28 },
+      event: { feastName: 'Сабор навамучанікаў і вызнаўцаў зямлі Беларускай' },
     },
   ];
 }
