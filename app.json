@@ -2,7 +2,6 @@
   "expo": {
     "name": "Дабравесце",
     "slug": "dabravesce",
-    "version": "Styles improved",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
@@ -21,7 +20,7 @@
         "backgroundColor": "#fcfaeb"
       },
       "package": "by.dabravesce",
-      "versionCode": 83
+      "versionCode": 84
     },
     "web": {
       "bundler": "metro",
